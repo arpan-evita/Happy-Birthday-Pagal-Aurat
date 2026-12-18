@@ -116,6 +116,7 @@ button.ghost svg{fill:var(--rose)}
 .pols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,30px);max-width:560px;margin:22px auto 30px}
 @media(max-width:600px){.pols{padding:0 6px}}
 .pol{margin:0;background:#fff;padding:10px 10px 0;border-radius:4px;box-shadow:0 14px 30px -14px #9c1a4a88;transform:rotate(var(--r));transition:transform .35s;cursor:zoom-in}
+.pol:first-child:nth-last-child(odd){grid-column:1/-1;width:64%;justify-self:center}
 .pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.05);outline:none}
 #gallery.on .pol{animation:drop 1s var(--d) cubic-bezier(.2,1.3,.4,1) backwards}
 @keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(calc(var(--r)*-4)) scale(1.15)}}
@@ -703,6 +704,7 @@ requestAnimationFrame(frame);
 /* ---------- pages after the roses: girl, gallery, door, scratch card ---------- */
 /* Her photos: put the files in a "photos" folder next to this page, named like below. */
 const PHOTOS=[
+ {src:'photos/5.jpg',cap:'Malkin of my heart'},
  {src:'photos/1.jpg',cap:'Pure sunshine'},
  {src:'photos/2.jpg',cap:'That look gets me'},
  {src:'photos/3.jpg',cap:'My favourite face'},
@@ -710,7 +712,7 @@ const PHOTOS=[
 const pages=['next','gallery','doorPage','scratchPage','letterPage','notePage','promisePage','finalePage'];
 function showPage(id){for(const p of pages)$(p).classList.toggle('on',p===id);$(id).scrollTop=0}
 function fillPh(ph,src,label){const im=ph.querySelector('img');ph.dataset.label=label;ph.classList.add('empty');im.onload=()=>ph.classList.remove('empty');im.onerror=()=>ph.classList.add('empty');im.src=src}
-const rots=[-4,3,2.5,-3];
+const rots=[-2,-4,3,2.5,-3,3];
 $('pols').innerHTML=PHOTOS.map((p,i)=>`<figure class="pol" tabindex="0" style="--r:${rots[i]}deg;--d:${(.2+i*.18).toFixed(2)}s"><div class="ph"><img alt=""></div><figcaption></figcaption></figure>`).join('');
 [...$('pols').children].forEach((f,i)=>{const ph=f.querySelector('.ph');f.querySelector('figcaption').textContent=PHOTOS[i].cap;fillPh(ph,PHOTOS[i].src,'Photo '+(i+1));
  const open=()=>{if(ph.classList.contains('empty'))return;$('lbImg').src=PHOTOS[i].src;$('lbCap').textContent=PHOTOS[i].cap;$('lb').classList.add('on')};

@@ -8,7 +8,7 @@ Upload these with exactly these names (Add file → Upload files on GitHub):
 
 | File | What it is |
 | --- | --- |
-| `photos/1.jpg` … `photos/4.jpg` | The 4 gallery photos (already added) |
+| `photos/1.jpg` … `photos/5.jpg` | The 5 gallery photos (already added) |
 | `photos/scratch.jpg` | The photo under the scratch card (becomes the puzzle; already added) |
 | `voice/note.mp3` | Your voice note under the letter |
 | `music/song.mp3` | Background song (optional; without it, a music box plays Happy Birthday) |
