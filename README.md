@@ -10,7 +10,7 @@ Upload these with exactly these names (Add file → Upload files on GitHub):
 | --- | --- |
 | `photos/1.jpg` … `photos/5.jpg` | The 5 gallery photos (already added) |
 | `photos/scratch.jpg` | The photo under the scratch card (becomes the puzzle; already added) |
-| `music/song.mp3` | Background song (optional; without it, a music box plays Happy Birthday) |
+| `music/song.mp3` | Background song (already added; starts at 0:49 of the original) |
 
 Phone photos are big: resize them to about 1200 px wide first so the page loads fast.
 
