@@ -71,7 +71,7 @@ button.ghost svg{fill:var(--rose)}
 #mus.playing .onI{animation:pulse 1.1s ease-in-out infinite}
 /* letter lines appear one by one */
 .page.on #letterText p{animation:rise 1.3s both}
-.page.on #letterText p:nth-child(1){animation-delay:.7s}.page.on #letterText p:nth-child(2){animation-delay:1.7s}.page.on #letterText p:nth-child(3){animation-delay:2.7s}.page.on #letterText p:nth-child(n+4){animation-delay:3.7s}
+.page.on #letterText p:nth-child(1){animation-delay:.7s}.page.on #letterText p:nth-child(2){animation-delay:1.7s}.page.on #letterText p:nth-child(3){animation-delay:2.7s}.page.on #letterText p:nth-child(4){animation-delay:3.7s}.page.on #letterText p:nth-child(n+5){animation-delay:4.7s}
 /* the grand finale: a cake to blow out */
 #finalePage h2{font-size:clamp(42px,11vw,84px)}
 .cake{position:relative;width:min(300px,74vw,38vh);margin:8px auto 6px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
@@ -182,18 +182,6 @@ button.ghost svg{fill:var(--rose)}
 .note p{font:inherit;margin:0 0 20px;text-wrap:pretty}
 .note .nh{font:400 44px/1.1 'Great Vibes',cursive;color:var(--rose);margin-bottom:18px}
 .note .sign{font:400 38px/1.1 'Great Vibes',cursive;color:var(--rose);text-align:right;margin-bottom:24px}
-.voice{display:flex;gap:14px;align-items:center;background:#fff0f5;border-radius:18px;padding:14px 16px;font-family:Quicksand,sans-serif}
-.vbtn{width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;justify-content:center;flex:none}
-.vbtn svg{width:20px;height:20px}
-.vbtn .pa,.voice.playing .vbtn .pl{display:none}.voice.playing .vbtn .pa{display:block}
-.vmain{flex:1;min-width:0}
-.vlabel{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
-.bars{display:flex;align-items:center;gap:2px;height:34px;cursor:pointer}
-.bars span{flex:1;background:#f7a8c4;border-radius:2px;transition:background .2s}
-.bars span.p{background:var(--rose)}
-.voice.playing .bars span.p:last-of-type{animation:none}
-.vtime{display:flex;justify-content:space-between;font-size:12px;font-weight:600;opacity:.7;margin-top:4px}
-.voice.missing .vbtn{opacity:.45;cursor:default}.voice.missing .bars{opacity:.5;cursor:default}
 /* forever agreement */
 .contract{position:relative;background:#fff;max-width:600px;margin:0 auto 22px;padding:clamp(22px,5vw,44px);border-radius:16px;box-shadow:0 0 0 6px #ffe1ec,0 0 0 8px #f7a8c4,0 26px 60px -24px #9c1a4a;text-align:left}
 .page.on .contract{animation:rise 1.2s both}
@@ -372,23 +360,20 @@ body.cut .page{transition:none}
  </div>
 </div></div>
 
-<!-- PAGE 10: the birthday letter + voice note -->
+<!-- PAGE 10: the birthday letter -->
 <div class="layer page scroll" id="notePage"><div class="gw">
  <article class="note">
-  <p class="nh">My love,</p>
+  <p class="nh">Dear Malkin,</p>
   <!-- LETTER: replace these paragraphs with your own letter -->
   <div id="letterText">
-   <p>Happy birthday to the most beautiful person I know, inside and out. Today is all about you, but honestly, every day I get with you already feels like a gift to me.</p>
-   <p>Thank you for your laugh, your patience, your terrible-amazing jokes, and the way you make even the most ordinary days feel special. You make me want to be better, and you make me feel at home wherever we are.</p>
-   <p>I hope this year brings you everything you've been wishing for, and I promise to be right beside you for all of it. I love you more than any page could ever hold.</p>
+   <p>Happy birthday! 🎂 Aaj tumhara din hai, toh pehle dher saara pyaar. Aur ab&hellip; ek chhoti si shikayat.</p>
+   <p>Kyun yaar, kyun itna wait kara rahi ho? Almost 3 saal ho gaye! Itne time mein toh log degree complete kar lete hain, aur meri application abhi tak &ldquo;pending&rdquo; hai. 🥺 Tumhari list mein shayad main bas ek option hoon, par meri list mein sirf ek hi naam hai. Tumhara.</p>
+   <p>Par sach bataun? In teen saalon ka ek din bhi waste nahi laga. Tumhari ek smile, aur poora din ban jaata hai. Tumhara ek message, aur saari shikayatein gayab. Tum hasti ho, toh lagta hai duniya mein sab theek hai.</p>
+   <p>Tum jaisi ho, waisi hi perfect ho. Thodi si pagal, thodi si ziddi, aur bahut saari khoobsurat. I hope this year gives you everything you've ever wished for, kyunki tum sach mein sab deserve karti ho.</p>
+   <p>Koi jaldi nahi, koi pressure nahi. Tumhara jawab jo bhi ho, meri dua hamesha yahi rahegi ki tum khush raho. Bas jis din dil kahe &ldquo;haan&rdquo;, us din der mat karna&hellip; waiting list mein number 1 par main hi hoon. ❤️</p>
+   <p>Happy birthday, meri sabse favourite insaan. I love you.</p>
   </div>
-  <p class="sign">Forever yours</p>
-  <div class="voice" id="voice">
-   <button class="vbtn" id="vPlay" type="button" aria-label="Play voice note"><svg class="pl" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg><svg class="pa" viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
-   <div class="vmain"><div class="vlabel" id="vLabel">A little voice note, just for you</div><div class="bars" id="bars"></div><div class="vtime"><span id="vCur">0:00</span><span id="vDur">0:00</span></div></div>
-   <!-- VOICE NOTE: put the recording at voice/note.mp3 -->
-   <audio id="vAudio" preload="metadata" src="voice/note.mp3"></audio>
-  </div>
+  <p class="sign">Yours, still on the waiting list</p>
  </article>
  <button id="toPromise" type="button"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>One last thing&hellip;</button>
 </div></div>
@@ -439,7 +424,7 @@ body.cut .page{transition:none}
  </div>
  <div id="wishC">
   <p>May every wish you just made come true. And if one of them was me&hellip; it already has.</p>
-  <p>Thank you for being born, and thank you for choosing me. Here's to every birthday after this one, together.</p>
+  <p>Thank you for being born, and for being exactly who you are. I hope I get to be there for every birthday after this one.</p>
   <p class="sig script">I love you, always</p>
   <button id="restart" class="ghost" type="button">Watch from the start</button>
  </div>
@@ -768,22 +753,7 @@ function openEnv(){if(envBusy)return;envBusy=true;$('env').classList.add('open')
 $('env').addEventListener('click',openEnv);
 $('env').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
 $('toLetter').addEventListener('click',()=>wipe(()=>showPage('letterPage')));
-$('toPromise').addEventListener('click',()=>{au.pause();$('voice').classList.remove('playing');wipe(()=>showPage('promisePage'))});
-
-/* voice note */
-const au=$('vAudio'),bars=$('bars'),vo=$('voice');
-bars.innerHTML=Array.from({length:42},(_,i)=>`<span style="height:${Math.round(22+Math.abs(Math.sin(i*1.7))*50+Math.random()*24)}%"></span>`).join('');
-const fmt=s=>isFinite(s)?`${s/60|0}:${String(s%60|0).padStart(2,'0')}`:'0:00';
-const missing=()=>{vo.classList.add('missing');$('vLabel').textContent='Voice note coming soon'};
-au.addEventListener('loadedmetadata',()=>$('vDur').textContent=fmt(au.duration));
-au.addEventListener('error',missing);if(au.error)missing();
-au.addEventListener('timeupdate',()=>{const f=au.currentTime/(au.duration||1),b=bars.children;for(let i=0;i<b.length;i++)b[i].classList.toggle('p',i/b.length<f);$('vCur').textContent=fmt(au.currentTime)});
-au.addEventListener('ended',()=>vo.classList.remove('playing'));
-au.addEventListener('pause',()=>musPlay());
-$('vPlay').addEventListener('click',async()=>{if(vo.classList.contains('missing'))return;
- if(au.paused){try{mu.pause();if(song)song.disconnect();await au.play();vo.classList.add('playing');$('vPlay').setAttribute('aria-label','Pause voice note')}catch(e){missing()}}
- else{au.pause();vo.classList.remove('playing');$('vPlay').setAttribute('aria-label','Play voice note')}});
-bars.addEventListener('click',e=>{if(!au.duration)return;const r=bars.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration});
+$('toPromise').addEventListener('click',()=>{wipe(()=>showPage('promisePage'))});
 
 /* the forever agreement */
 const PROMISES=[
@@ -840,7 +810,7 @@ function musStart(){try{AC=new(window.AudioContext||window.webkitAudioContext)()
  if(muOK)musPlay();else musBox()}
 function musBox(){if(!AC)return;mb.classList.add('on','playing');tune()}
 document.addEventListener('visibilitychange',()=>{const h=document.hidden;if(AC)h?AC.suspend():AC.resume();if(muOK)h?mu.pause():musPlay()});
-function musPlay(){if(!muOK||!muWant||!au.paused||scene==='gate')return;mu.volume=.5;
+function musPlay(){if(!muOK||!muWant||scene==='gate')return;mu.volume=.5;
  const p=mu.play();if(p)p.then(()=>mb.classList.add('on','playing')).catch(()=>{if(!muOK)musBox()})}
 mb.addEventListener('click',e=>{e.stopPropagation();muWant=!muWant;mb.classList.toggle('muted',!muWant);if(bus)bus.gain.value=muWant?.7:0;if(!muOK)mb.classList.toggle('playing',muWant);
  if(muWant)musPlay();else{mu.pause();mb.classList.remove('playing')}});
@@ -870,7 +840,6 @@ function replay(){P=[];F=[];PT=[];RS=[];hit=false;SP=[];opened=0;doorBusy=false;
  lines.forEach(l=>l.classList.remove('on'));$('story').classList.remove('out');$('door').classList.remove('open');$('doorPage').classList.remove('through');
  $('flash').classList.remove('on');$('lb').classList.remove('on');$('after').classList.remove('on');
  document.querySelector('.pz')?.remove();$('scImg').style.opacity=1;$('card').classList.remove('pzing');$('env').classList.remove('open');
- au.pause();try{au.currentTime=0}catch(_){}vo.classList.remove('playing');
  $('contract').reset();$('contract').classList.remove('sealed','shake');boxes.forEach(b=>b.disabled=false);$('pnote').disabled=false;$('sentMsg').textContent='';answer=null;$('signed').classList.remove('on');$('ckErr').textContent='';
  blown=false;fwOn=false;FW=[];SK=[];$('cake').classList.remove('out');$('finalePage').classList.remove('blown');
  for(const id of['final','giftText',...pages])$(id).classList.remove('on','leave');go('tunnel');tune()}
