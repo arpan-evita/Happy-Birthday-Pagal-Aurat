@@ -27,9 +27,9 @@ textarea{-webkit-user-select:text;user-select:text}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
 .layer{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;padding:24px}
 .script{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.05}
-#gate{pointer-events:auto;text-align:center;transition:opacity 1s}
+#gate{pointer-events:auto;text-align:center;transition:opacity .35s}
 #gate h1{font-size:clamp(46px,9vw,86px);margin:0 0 8px;color:var(--rose)}
-#gate p{margin:0 0 28px;font-weight:600;opacity:.85}
+#gate p{text-wrap:balance;margin:0 0 28px;font-weight:600;opacity:.85}
 button{font:700 17px Quicksand,sans-serif;color:#fff;background:var(--rose);border:0;border-radius:999px;padding:14px 30px;min-height:48px;cursor:pointer;box-shadow:0 12px 30px -10px #c2185bcc;display:inline-flex;align-items:center;gap:10px;transition:transform .25s}
 button:hover{transform:translateY(-2px) scale(1.04)}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -113,8 +113,8 @@ button.ghost svg{fill:var(--rose)}
 .fh{position:absolute;width:22px;fill:var(--rose);opacity:0;animation:float 4s ease-in infinite}
 @keyframes float{0%{opacity:0;transform:translateY(20px) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translateY(-110px) scale(1.1)}}
 /* gallery */
-.pols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,30px);max-width:700px;margin:22px auto 30px}
-@media(max-width:600px){.pols{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 6px}}
+.pols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,30px);max-width:560px;margin:22px auto 30px}
+@media(max-width:600px){.pols{padding:0 6px}}
 .pol{margin:0;background:#fff;padding:10px 10px 0;border-radius:4px;box-shadow:0 14px 30px -14px #9c1a4a88;transform:rotate(var(--r));transition:transform .35s;cursor:zoom-in}
 .pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.05);outline:none}
 #gallery.on .pol{animation:drop 1s var(--d) cubic-bezier(.2,1.3,.4,1) backwards}
@@ -250,6 +250,9 @@ button.ghost svg{fill:var(--rose)}
  .page h2{font-size:clamp(34px,6vw,52px);margin-bottom:4px}.page p{font-size:16px;margin-bottom:8px}
  .girl{width:min(220px,34vh)}
 }
+#wipe{z-index:8;display:none}#wipe.on{display:block}
+body.cut .page{transition:none}
+#story .l.mid{font-size:clamp(40px,10.5vw,84px);line-height:1.1;color:var(--rose);margin-bottom:14px;font-weight:400;text-shadow:0 8px 30px #ff7aa266}
 .hide{opacity:0!important;pointer-events:none!important}
 </style></head><body>
 <canvas id="c" aria-label="An animated love scene"></canvas>
@@ -257,15 +260,16 @@ button.ghost svg{fill:var(--rose)}
 <div class="layer" id="gate">
  <div>
   <h1 class="script">For you, <span class="nm"></span></h1>
-  <p>A little something I made, just for your birthday.</p>
+  <p>Somebody very special has a birthday today.<br>Tap to begin, Malkin.</p>
   <button id="open" type="button"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>Open your gift</button>
  </div>
 </div>
 
 <div class="layer" id="story" aria-live="polite"><div>
+ <p class="l mid script">Happy birthday to you, Malkin</p>
+ <p class="l">On this day, the world got its most beautiful gift.</p>
+ <p class="l">And somehow, I'm the lucky one who gets to say&hellip;</p>
  <p class="l big script">I love you</p>
- <p class="l">From the moment you walked into my life,</p>
- <p class="l">everything became a little softer, a little brighter.</p>
  <p class="l">You are my calm, my laughter, my favourite place to be.</p>
  <p class="l">So for your birthday, I grew something just for you&hellip;</p>
 </div></div>
@@ -310,6 +314,7 @@ button.ghost svg{fill:var(--rose)}
     <path d="M139 206q11 13 22 0Z" stroke="#c2185b" stroke-width="3" fill="#ff8fb1" stroke-linejoin="round"/>
     <path fill="#4a2330" d="M86 168C82 106 112 80 150 80c40 0 70 26 64 88-6-22-20-40-38-48 2 14-4 24-12 28 0-16-12-30-30-32-14 14-30 22-52 52Z"/>
     <path fill="#4a2330" d="M88 150c-10 50-6 96 8 128 4-40 2-82 6-118ZM212 150c10 50 6 96-8 128-4-40-2-82-6-118Z"/>
+    <path d="M114 88 106 48l22 18 22-30 22 30 22-18-8 40q-36-14-72 0Z" fill="#ffcf66" stroke="#e89b2c" stroke-width="2.5" stroke-linejoin="round"/><g fill="#e0245e"><circle cx="106" cy="46" r="5"/><circle cx="150" cy="34" r="6"/><circle cx="194" cy="46" r="5"/></g><path fill="#e0245e" transform="translate(141.5 58) scale(.53)" d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/>
     <g transform="translate(198 104)"><circle cx="0" cy="-8" r="7" fill="#ff7aa2"/><circle cx="7.6" cy="-2.5" r="7" fill="#ff5c8a"/><circle cx="4.7" cy="6.5" r="7" fill="#ff7aa2"/><circle cx="-4.7" cy="6.5" r="7" fill="#ff5c8a"/><circle cx="-7.6" cy="-2.5" r="7" fill="#ff7aa2"/><circle r="4" fill="#ffcf66"/></g>
    </g>
   </svg>
@@ -320,13 +325,13 @@ button.ghost svg{fill:var(--rose)}
  </div>
  <h2 class="script gl gl2">this is where I found you.</h2>
  <p class="gl gl3">And this is how you look through my eyes&hellip;</p>
- <button id="toGallery" class="gl gl4" type="button"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>See yourself through my eyes</button>
+ <button id="toGallery" class="gl gl4" type="button"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>See what I see</button>
 </div></div>
 
 <!-- PAGE 6: gallery of her photos -->
 <div class="layer page scroll" id="gallery"><div class="gw">
  <h2 class="script gl">Through my eyes</h2>
- <p class="gl">Every version of you is my favourite.</p>
+ <p class="gl">Happy birthday to every version of you. They're all my favourite.</p>
  <div class="pols" id="pols"></div>
  <button id="toDoor" type="button"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>One more door to open</button>
 </div></div>
@@ -335,7 +340,7 @@ button.ghost svg{fill:var(--rose)}
 <!-- PAGE 7: the door -->
 <div class="layer page" id="doorPage"><div class="gw">
  <h2 class="script gl">One more door&hellip;</h2>
- <p class="gl">Behind it is something I've been saving just for you. Tap to open it.</p>
+ <p class="gl">Behind it is a birthday surprise I've been saving just for you. Tap to open it.</p>
  <div class="doorway" id="door" role="button" tabindex="0" aria-label="Open the door">
   <div class="light"></div>
   <div class="door"><span class="pn"></span><span class="pn"></span><svg class="knob" viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg></div>
@@ -348,7 +353,7 @@ button.ghost svg{fill:var(--rose)}
  <p id="scHint">Use your finger to scratch the card.</p>
  <div class="card" id="card"><div class="ph" id="scImg"><img alt="A photo of you"></div><canvas id="sc" aria-label="Scratch card"></canvas></div>
  <div id="after">
-  <p class="script">My favourite view, forever.</p>
+  <p class="script">Happy birthday, beautiful.</p>
   <button id="toLetter" type="button"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>There's a letter for you</button>
  </div>
 </div></div>
@@ -399,7 +404,7 @@ button.ghost svg{fill:var(--rose)}
   <div class="stamp">Sealed<br>forever</div>
  </form>
  <div id="signed">
-  <p class="script">No take-backs. I love you.</p>
+  <p class="script">No take-backs, Malkin. I love you.</p>
   <p class="sent" id="sentMsg" aria-live="polite"></p>
   <div class="acts"><button id="toCake" type="button"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>Your last surprise</button>
   <button id="sendHim" class="ghost" type="button">Send him my answer</button></div>
@@ -439,6 +444,7 @@ button.ghost svg{fill:var(--rose)}
  </div>
 </div></div>
 <div id="flash"></div>
+<canvas id="wipe" aria-hidden="true"></canvas>
 <button id="mus" type="button" aria-label="Music on or off"><svg class="onI" viewBox="0 0 24 24"><path d="M9 3v11.6A3.5 3.5 0 1 0 11 18V7h8V3Z"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M9 3v11.6A3.5 3.5 0 1 0 11 18V7h8V3ZM3.3 2 2 3.3l18.7 18.7 1.3-1.3Z"/></svg></button>
 <!-- MUSIC: put a romantic song at music/song.mp3 (plays from "Open your gift"; hidden if missing) -->
 <audio id="bgm" src="music/song.mp3" loop preload="auto"></audio>
@@ -506,6 +512,45 @@ function fireworks(){
  ctx.globalAlpha=1}
 function parts(){for(let i=P.length-1;i>=0;i--){const p=P[i];p.l+=dt;if(p.l>p.L){P.splice(i,1);continue}p.vx*=.985;p.vy=p.vy*.985+150*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;spr(p.c,p.x,p.y,p.s,p.r,1-(p.l/p.L)**2)}reset()}
 
+/* ---------- growing hearts: the opening, and the change between screens ---------- */
+const cover=()=>Math.hypot(W,H)*1.25; // heart size that hides the whole screen
+function heartAt(c,s){c.translate(W/2,H/2-.25*s);c.scale(s,s)}
+function growHeart(c,s,col,line){c.save();heartAt(c,s);if(line){c.strokeStyle=col;c.lineWidth=line/s;c.stroke(HP)}else{c.fillStyle=col;c.fill(HP)}c.restore()}
+const TN=['Hey','Malkin','it\u2019s your','Birthday!'],TC=['#ff7aa2','#e0245e','#ff5c8a','#c2124b'],TS=1.35;
+function tunnel(t){
+ const C=cover(),open=TN.length*TS+.55,h=ease(clamp((t-open)/1.1));
+ ctx.save();
+ if(h>0){const s=C*h,m=new DOMMatrix().translate(W/2,H/2-.25*s).scale(s,s),p=new Path2D();p.rect(0,0,W,H);p.addPath(HP,m);ctx.clip(p,'evenodd')}
+ TN.forEach((w,i)=>{const p=clamp((t-i*TS)/1.15);if(!p)return;const b=p<.3?.12*back(p/.3):.12+.88*((p-.3)/.7)**2.4;
+  growHeart(ctx,C*b*1.07,'rgba(255,255,255,.55)');growHeart(ctx,C*b,TC[i]);
+  const q=clamp((t-i*TS-.45)/.5);if(!q)return;
+  ctx.save();ctx.globalAlpha=q;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';let f=Math.min(W*.34,170);ctx.font=f+"px 'Great Vibes',cursive";
+  f*=Math.min(1,W*.82/ctx.measureText(w).width);ctx.font=f+"px 'Great Vibes',cursive";
+  const z=(.5+.5*back(q))*(1+.05*(t-i*TS));ctx.translate(W/2,H*.47);ctx.scale(z,z);ctx.shadowColor='rgba(90,0,35,.35)';ctx.shadowBlur=18;ctx.fillText(w,0,0);ctx.restore()});
+ for(let i=0;i<7;i++){const p=(t*.32+i/7)%1;growHeart(ctx,C*p**2.6+4,`rgba(255,255,255,${.5*(1-p)*clamp(t*2)})`,2+p*5)}
+ ctx.restore();
+ if(h>=1)go('heart')}
+/* wipe(cb): three hearts swell over the screen, cb() swaps the screen, then a heart-shaped window opens */
+const wc=$('wipe'),wx=wc.getContext('2d');let WP=null;
+function wipe(cb){if(WP)return;WP={t:0,cb};wc.classList.add('on')}
+function drawWipe(){if(!WP)return;WP.t+=dt;const t=WP.t,C=cover(),d=wc.width/W;wx.setTransform(1,0,0,1,0,0);wx.clearRect(0,0,wc.width,wc.height);wx.setTransform(d,0,0,d,0,0);
+ ['#ffc2d4','#ff7aa2','#e0245e'].forEach((c,i)=>{const p=clamp((t-i*.17)/.8);if(p)growHeart(wx,C*p**2.2,c)});
+ if(t>1.16&&WP.cb){const f=WP.cb;WP.cb=null;document.body.classList.add('cut');f();setTimeout(()=>document.body.classList.remove('cut'),120)}
+ const h=clamp((t-1.35)/.9);if(h>0){growHeart(wx,C*h**2.2*1.06,'#ffd9e5');wx.globalCompositeOperation='destination-out';growHeart(wx,C*h**2.2,'#000');wx.globalCompositeOperation='source-over'}
+ if(h>=1){WP=null;wc.classList.remove('on')}}
+
+/* the burst heart's pieces fly together and spell the wish */
+let SP=[];
+function buildSpell(hx,hy){SP=[];const T=['HAPPY','BIRTHDAY','MALKIN'],o=document.createElement('canvas'),x=o.getContext('2d',{willReadFrequently:true});
+ const font=f=>`700 ${f}px Quicksand, sans-serif`;x.font=font(100);let f=Math.min(W*.87/x.measureText('BIRTHDAY').width*100,H*.17,150);
+ o.width=W;o.height=Math.ceil(f*3.5);x.font=font(f);x.textAlign='center';x.textBaseline='middle';x.lineWidth=f*.07;x.lineJoin='round';T.forEach((w,i)=>{x.fillText(w,W/2,f*(.6+i*1.12));x.strokeText(w,W/2,f*(.6+i*1.12))});
+ const im=x.getImageData(0,0,o.width,o.height).data,st=Math.max(3.6,f*.07),top=Math.max(H*.08,H*.36-o.height/2),dk=[0,2,4,6];
+ for(let y=0;y<o.height;y+=st)for(let q=0;q<W;q+=st)if(im[((y|0)*o.width+(q|0))*4+3]>130){const a=Math.random()*PI*2,d=Math.min(W,H)*(.15+Math.random()*.6);
+  SP.push({x:q,y:top+y,bx:hx+Math.cos(a)*d,by:hy+Math.sin(a)*d*.8,hx,hy,s:st*(1.3+Math.random()*.35),c:y>f*2.3?(Math.random()<.5?4:2):dk[Math.random()*4|0],d:Math.random()*.6,p:Math.random()*7})}}
+function drawSpell(e){for(const p of SP){const a=1-(1-clamp(e/.9))**3,g=ease(clamp((e-.8-p.d)/1.1)),u=clamp((e-5.6-p.d*.6)/.9);
+ if(u>=1)continue;const x=lerp(lerp(p.hx,p.bx,a),p.x,g)+Math.sin(p.p)*u*60,y=lerp(lerp(p.hy,p.by,a),p.y,g)-u*u*160;
+ spr(p.c,x,y,p.s*(1+(1-g)*1.2)*(1+.14*Math.sin(now/260+p.p)),(1-g)*p.p,1-u)}reset()}
+
 /* ---------- chapter 1: the heart and the archer ---------- */
 let hit=false,hitT=0;
 function bigHeart(x,y,s,a){ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(s,s);ctx.shadowColor='rgba(214,22,79,.45)';ctx.shadowBlur=45;
@@ -543,21 +588,22 @@ function heartScene(t){
   const c=Math.cos(AIM),s=Math.sin(AIM),tip0x=sx+64*k*c,tip0y=sy+64*k*s,dist=Math.hypot(hx-tip0x,hy-tip0y),fly=Math.max(.25,dist/(W*1.7)),p=(t-REL)/fly;
   const tx=tip0x+c*dist*p,ty=tip0y+s*dist*p,fa=p<1?1:1-clamp((p-1)*fly/.5);
   if(fa>0)arrow(tx-76*k*c,ty-76*k*s,AIM,k,fa);
-  if(p>=1&&!hit){hit=true;hitT=t;burst(hx,hy,hs,110)}
+  if(p>=1&&!hit){hit=true;hitT=t;burst(hx,hy,hs,60);buildSpell(hx,hy)}
  }
  if(hit){const e=t-hitT,f=1-e/.5;
   if(f>0){ctx.fillStyle=`rgba(255,255,255,${f*.75})`;ctx.fillRect(0,0,W,H)}
   if(e<1.2){ctx.strokeStyle=`rgba(255,255,255,${1-e/1.2})`;ctx.lineWidth=6*(1-e/1.2)+1;ctx.beginPath();ctx.arc(hx,hy,hs*(.5+e*3),0,7);ctx.stroke()}
-  if(e>3.2)go('text')}
+  drawSpell(e);
+  if(e>6.9)go('text')}
  reset()}
 
 /* ---------- chapter 2: the words ---------- */
 const lines=[...document.querySelectorAll('#story .l')];
 function textScene(t){
- lines.forEach((l,i)=>{if(t>.4+i*2.6)l.classList.add('on')});
- const end=.4+(lines.length-1)*2.6+3.6;
+ lines.forEach((l,i)=>{if(t>.4+i*2.4)l.classList.add('on')});
+ const end=.4+(lines.length-1)*2.4+3.4;
  if(t>end)$('story').classList.add('out');
- if(t>end+1.6)go('tree')}
+ if(t>end+.5)wipe(()=>go('tree'))}
 
 /* ---------- chapter 3: the tree of hearts ---------- */
 let B=[],LV=[],F=[],R=100,tx=0,CY=0,leafEnd=0,spawn=0,rr;
@@ -588,11 +634,10 @@ function treeScene(t){
   if(!f.land){f.y+=f.vy*dt;f.x+=Math.sin(now/600+f.ph)*30*dt;f.r+=f.vr*dt;if(f.y>gy(f.x)-f.s*.25){f.land=now}}
   else if(++landed>70){F.splice(i,1);continue}
   spr(f.c,f.x,f.y,f.s,f.r,1)}
- reset();
- if(leaveT){const a=clamp((now-leaveT)/700);veil(a);if(a>=1)go('gift')}}
+ reset()}
 
 /* ---------- chapter 4: the gift box ---------- */
-let leaveT=0,opened=0,RS=[],PT=[];
+let opened=0,RS=[],PT=[];
 const ROSES=[['#c2002f','#5e0016','#ff4d6d'],['#e0245e','#7a0a2e','#ff7aa2'],['#b00020','#4a0010','#e8364f'],['#ff5c8a','#a3123f','#ffb0c8']].map(([b,d,l])=>{
  const o=document.createElement('canvas');o.width=o.height=128;const x=o.getContext('2d');x.translate(64,64);
  for(const a of[.6,2.5,4.4]){x.save();x.rotate(a);x.fillStyle='#2f7d3a';x.beginPath();x.ellipse(44,0,19,10,0,0,7);x.fill();x.strokeStyle='#1d5226';x.lineWidth=1.5;x.beginPath();x.moveTo(27,0);x.lineTo(62,0);x.stroke();x.restore()}
@@ -647,27 +692,25 @@ function petals(){
 
 /* ---------- flow ---------- */
 function go(s){scene=s;t0=now;if(s==='tree'){F=[];buildTree()}
- if(s==='gift'){leaveT=0;opened=0;RS=[];PT=[];F=[];P=[];$('final').classList.remove('on','leave');$('giftText').classList.add('on')}}
-function size(){D=Math.min(devicePixelRatio||1,innerWidth<760?1.75:2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;narrow=W<760&&H*10>=W*9;G=H*(narrow?.93:.88);if(scene==='tree'){buildTree();F=[]}}
+ if(s==='gift'){opened=0;RS=[];PT=[];F=[];P=[];$('final').classList.remove('on','leave');$('giftText').classList.add('on')}}
+function size(){D=Math.min(devicePixelRatio||1,innerWidth<760?1.75:2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;const wd=Math.min(D,1.5);wc.width=W*wd;wc.height=H*wd;narrow=W<760&&H*10>=W*9;G=H*(narrow?.93:.88);if(scene==='tree'){buildTree();F=[]}}
 addEventListener('resize',size);size();
 function frame(ts){now=ts;dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;const t=(ts-t0)/1000;reset();bg();
- if(scene==='heart')heartScene(t);else if(scene==='text')textScene(t);else if(scene==='tree')treeScene(t);else if(scene==='gift')giftScene(t);
- petals();fireworks();parts();requestAnimationFrame(frame)}
+ if(scene==='tunnel')tunnel(t);else if(scene==='heart')heartScene(t);else if(scene==='text')textScene(t);else if(scene==='tree')treeScene(t);else if(scene==='gift')giftScene(t);
+ petals();fireworks();parts();drawWipe();requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
 /* ---------- pages after the roses: girl, gallery, door, scratch card ---------- */
 /* Her photos: put the files in a "photos" folder next to this page, named like below. */
 const PHOTOS=[
- {src:'photos/1.jpg',cap:'The smile that started it all'},
- {src:'photos/2.jpg',cap:'My favourite face'},
- {src:'photos/3.jpg',cap:'Pure sunshine'},
- {src:'photos/4.jpg',cap:'Effortlessly beautiful'},
- {src:'photos/5.jpg',cap:'My whole heart'},
- {src:'photos/6.jpg',cap:'Forever my favourite'}],SCRATCH='photos/scratch.jpg';
+ {src:'photos/1.jpg',cap:'Pure sunshine'},
+ {src:'photos/2.jpg',cap:'That look gets me'},
+ {src:'photos/3.jpg',cap:'My favourite face'},
+ {src:'photos/4.jpg',cap:'The prettiest flower'}],SCRATCH='photos/scratch.jpg';
 const pages=['next','gallery','doorPage','scratchPage','letterPage','notePage','promisePage','finalePage'];
 function showPage(id){for(const p of pages)$(p).classList.toggle('on',p===id);$(id).scrollTop=0}
 function fillPh(ph,src,label){const im=ph.querySelector('img');ph.dataset.label=label;ph.classList.add('empty');im.onload=()=>ph.classList.remove('empty');im.onerror=()=>ph.classList.add('empty');im.src=src}
-const rots=[-4,3,-2,4,-3,2];
+const rots=[-4,3,2.5,-3];
 $('pols').innerHTML=PHOTOS.map((p,i)=>`<figure class="pol" tabindex="0" style="--r:${rots[i]}deg;--d:${(.2+i*.18).toFixed(2)}s"><div class="ph"><img alt=""></div><figcaption></figcaption></figure>`).join('');
 [...$('pols').children].forEach((f,i)=>{const ph=f.querySelector('.ph');f.querySelector('figcaption').textContent=PHOTOS[i].cap;fillPh(ph,PHOTOS[i].src,'Photo '+(i+1));
  const open=()=>{if(ph.classList.contains('empty'))return;$('lbImg').src=PHOTOS[i].src;$('lbCap').textContent=PHOTOS[i].cap;$('lb').classList.add('on')};
@@ -675,8 +718,8 @@ $('pols').innerHTML=PHOTOS.map((p,i)=>`<figure class="pol" tabindex="0" style="-
 $('lb').addEventListener('click',()=>$('lb').classList.remove('on'));
 addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on')});
 fillPh($('scImg'),SCRATCH,'Your photo here');
-$('toGallery').addEventListener('click',()=>showPage('gallery'));
-$('toDoor').addEventListener('click',()=>showPage('doorPage'));
+$('toGallery').addEventListener('click',()=>wipe(()=>showPage('gallery')));
+$('toDoor').addEventListener('click',()=>wipe(()=>showPage('doorPage')));
 
 let doorBusy=false,timers=[];
 function openDoor(){if(doorBusy)return;doorBusy=true;$('door').classList.add('open');
@@ -722,8 +765,8 @@ let envBusy=false;
 function openEnv(){if(envBusy)return;envBusy=true;$('env').classList.add('open');timers.push(setTimeout(()=>showPage('notePage'),3000))}
 $('env').addEventListener('click',openEnv);
 $('env').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
-$('toLetter').addEventListener('click',()=>showPage('letterPage'));
-$('toPromise').addEventListener('click',()=>{au.pause();$('voice').classList.remove('playing');showPage('promisePage')});
+$('toLetter').addEventListener('click',()=>wipe(()=>showPage('letterPage')));
+$('toPromise').addEventListener('click',()=>{au.pause();$('voice').classList.remove('playing');wipe(()=>showPage('promisePage'))});
 
 /* voice note */
 const au=$('vAudio'),bars=$('bars'),vo=$('voice');
@@ -736,7 +779,7 @@ au.addEventListener('timeupdate',()=>{const f=au.currentTime/(au.duration||1),b=
 au.addEventListener('ended',()=>vo.classList.remove('playing'));
 au.addEventListener('pause',()=>musPlay());
 $('vPlay').addEventListener('click',async()=>{if(vo.classList.contains('missing'))return;
- if(au.paused){try{mu.pause();await au.play();vo.classList.add('playing');$('vPlay').setAttribute('aria-label','Pause voice note')}catch(e){missing()}}
+ if(au.paused){try{mu.pause();if(song)song.disconnect();await au.play();vo.classList.add('playing');$('vPlay').setAttribute('aria-label','Pause voice note')}catch(e){missing()}}
  else{au.pause();vo.classList.remove('playing');$('vPlay').setAttribute('aria-label','Play voice note')}});
 bars.addEventListener('click',e=>{if(!au.duration)return;const r=bars.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration});
 
@@ -781,10 +824,23 @@ $('sendHim').addEventListener('click',openWA);
 
 /* background music: music/song.mp3, starts with "Open your gift" (a tap, so phones allow it) */
 const mu=$('bgm'),mb=$('mus');let muOK=true,muWant=true;
-mu.addEventListener('error',()=>{muOK=false;mb.classList.remove('on')});
+mu.addEventListener('error',()=>{muOK=false});if(mu.error)muOK=false;
+/* no song file? a little music box plays "Happy Birthday" instead */
+let AC=null,bus=null,song=null;
+const TUNE=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,1],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]],
+ CH=[[1,48],[4,43],[7,43],[10,48],[13,48],[16,41],[19,48],[21,43],[22,48]];
+function ding(m,t,v,L){const f=440*2**((m-69)/12);[[1,1],[2,.35],[4,.12]].forEach(([k,a])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f*k;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(.0004,t+L/k**.5);o.connect(g).connect(song);o.start(t);o.stop(t+L+.05)})}
+function tune(){if(muOK||!AC)return;if(song)song.disconnect();song=AC.createGain();song.connect(bus);const B=.56,t0=AC.currentTime+.35;let b=0;
+ for(const[m,d]of TUNE){ding(m+12,t0+b*B,.2,1.7);b+=d}
+ for(const[k,m]of CH){ding(m+12,t0+k*B,.13,2.2);ding(m+19,t0+(k+1)*B,.06,1.5);ding(m+24,t0+(k+2)*B,.06,1.5)}}
+function musStart(){try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume();bus=AC.createGain();bus.gain.value=.7;bus.connect(AC.destination)}catch(_){AC=null}
+ if(muOK)musPlay();else musBox()}
+function musBox(){if(!AC)return;mb.classList.add('on','playing');tune()}
+document.addEventListener('visibilitychange',()=>{const h=document.hidden;if(AC)h?AC.suspend():AC.resume();if(muOK)h?mu.pause():musPlay()});
 function musPlay(){if(!muOK||!muWant||!au.paused||scene==='gate')return;mu.volume=.5;
- const p=mu.play();if(p)p.then(()=>mb.classList.add('on','playing')).catch(()=>{})}
-mb.addEventListener('click',e=>{e.stopPropagation();muWant=!muWant;mb.classList.toggle('muted',!muWant);
+ const p=mu.play();if(p)p.then(()=>mb.classList.add('on','playing')).catch(()=>{if(!muOK)musBox()})}
+mb.addEventListener('click',e=>{e.stopPropagation();muWant=!muWant;mb.classList.toggle('muted',!muWant);if(bus)bus.gain.value=muWant?.7:0;if(!muOK)mb.classList.toggle('playing',muWant);
  if(muWant)musPlay();else{mu.pause();mb.classList.remove('playing')}});
 
 /* keep the phone awake while she watches */
@@ -799,28 +855,28 @@ addEventListener('pointerdown',e=>{if(scene==='gate'||e.target===sc||e.target.cl
 const CX=[82,106,130,154,178],CS=['#ff5c8a','#ffd54f','#e0245e','#ffd54f','#ff5c8a'];
 $('candles').innerHTML=CX.map((x,i)=>`<rect x="${x-4}" y="${56+(i%2)*6}" width="8" height="${42-(i%2)*6}" rx="2" fill="#fff"/><rect x="${x-4}" y="${62+(i%2)*6}" width="8" height="5" fill="${CS[i]}"/><rect x="${x-4}" y="${76+(i%2)*6}" width="8" height="5" fill="${CS[i]}"/><path d="M${x} ${56+(i%2)*6}v-6" stroke="#5c0a28" stroke-width="1.6"/><circle class="smk" cx="${x}" cy="${44+(i%2)*6}" r="5" fill="#fff"/><path class="fl" fill="url(#fg)" d="M${x} ${28+(i%2)*6}c6 8 7 13 7 16a7 7 0 0 1-14 0c0-3 1-8 7-16Z"/>`).join('');
 let blown=false;
-function blow(){if(blown)return;blown=true;$('cake').classList.add('out');$('finalePage').classList.add('blown');
+function blow(){if(blown)return;blown=true;tune();$('cake').classList.add('out');$('finalePage').classList.add('blown');
  const r=$('cake').getBoundingClientRect();
  timers.push(setTimeout(()=>{fwOn=true;fwT=0;for(let k=0;k<3;k++)timers.push(setTimeout(()=>explode(W*(.2+Math.random()*.6),H*(.15+Math.random()*.25),FWC[k%FWC.length]),k*260));
   for(let k=0;k<4;k++)timers.push(setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.3+Math.random()*.4),Math.min(W,H)*.12,40),300+k*300))},650));
  burst(r.left+r.width/2,r.top+r.height*.2,Math.min(W,H)*.06,14)}
 $('cake').addEventListener('click',blow);
 $('cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
-$('toCake').addEventListener('click',()=>showPage('finalePage'));
+$('toCake').addEventListener('click',()=>wipe(()=>showPage('finalePage')));
 
-function replay(){P=[];F=[];PT=[];RS=[];hit=false;leaveT=0;opened=0;doorBusy=false;envBusy=false;timers.forEach(clearTimeout);timers=[];
+function replay(){P=[];F=[];PT=[];RS=[];hit=false;SP=[];opened=0;doorBusy=false;envBusy=false;timers.forEach(clearTimeout);timers=[];
  lines.forEach(l=>l.classList.remove('on'));$('story').classList.remove('out');$('door').classList.remove('open');$('doorPage').classList.remove('through');
  $('flash').classList.remove('on');$('lb').classList.remove('on');$('after').classList.remove('on');
  document.querySelector('.pz')?.remove();$('scImg').style.opacity=1;$('card').classList.remove('pzing');$('env').classList.remove('open');
  au.pause();try{au.currentTime=0}catch(_){}vo.classList.remove('playing');
  $('contract').reset();$('contract').classList.remove('sealed','shake');boxes.forEach(b=>b.disabled=false);$('pnote').disabled=false;$('sentMsg').textContent='';answer=null;$('signed').classList.remove('on');$('ckErr').textContent='';
  blown=false;fwOn=false;FW=[];SK=[];$('cake').classList.remove('out');$('finalePage').classList.remove('blown');
- for(const id of['final','giftText',...pages])$(id).classList.remove('on','leave');go('heart')}
-$('open').addEventListener('click',()=>{$('gate').classList.add('hide');go('heart');musPlay();wake();
+ for(const id of['final','giftText',...pages])$(id).classList.remove('on','leave');go('tunnel');tune()}
+$('open').addEventListener('click',()=>{$('gate').classList.add('hide');go('tunnel');musStart();wake();
  if(matchMedia('(pointer:coarse)').matches&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})});
-$('again').addEventListener('click',replay);
-$('restart').addEventListener('click',replay);
-$('more').addEventListener('click',()=>{if(scene==='tree'&&!leaveT){leaveT=now;$('final').classList.add('leave')}});
+$('again').addEventListener('click',()=>wipe(replay));
+$('restart').addEventListener('click',()=>wipe(replay));
+$('more').addEventListener('click',()=>{if(scene==='tree')wipe(()=>go('gift'))});
 $('unwrap').addEventListener('click',openGift);
 cv.addEventListener('click',()=>{if(scene==='gift')openGift()});
 }
