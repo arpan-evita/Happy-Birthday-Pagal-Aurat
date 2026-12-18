@@ -91,7 +91,7 @@ button.ghost svg{fill:var(--rose)}
 #wishC{transition-delay:2.2s}
 #finalePage.blown #wishB,#finalePage.blown #wishC{opacity:1;transform:none}
 #finalePage:not(.blown) #wishC button{visibility:hidden}
-#wishB h2,#wishC p{text-shadow:0 0 14px #fff,0 0 6px #fff,0 0 2px #fff}
+#signed p,#wishB h2,#wishC p{text-shadow:0 0 14px #fff,0 0 6px #fff,0 0 2px #fff}
 #wishC .sig{font-size:clamp(34px,8vw,52px);color:var(--rose);margin:6px 0 18px}
 .stack{display:grid;justify-items:center}.stack>*{grid-area:1/1}
 .gw{max-width:760px;width:100%}
@@ -183,35 +183,28 @@ button.ghost svg{fill:var(--rose)}
 .note p{font:inherit;margin:0 0 20px;text-wrap:pretty}
 .note .nh{font:400 44px/1.1 'Great Vibes',cursive;color:var(--rose);margin-bottom:18px}
 .note .sign{font:400 38px/1.1 'Great Vibes',cursive;color:var(--rose);text-align:right;margin-bottom:24px}
-/* forever agreement */
+/* the question */
 .contract{position:relative;background:#fff;max-width:600px;margin:0 auto 22px;padding:clamp(22px,5vw,44px);border-radius:16px;box-shadow:0 0 0 6px #ffe1ec,0 0 0 8px #f7a8c4,0 26px 60px -24px #9c1a4a;text-align:left}
 .page.on .contract{animation:rise 1.2s both}
 .contract h2{text-align:center}
 .contract .sub{text-align:center;font-size:16px;opacity:.85;margin-bottom:20px}
-.ck{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:6px}
-.ck label{display:flex;gap:14px;align-items:center;padding:10px 8px;border-radius:12px;cursor:pointer;font-weight:600;font-size:clamp(16px,1.8vw,18px);line-height:1.4;transition:background .2s}
-.ck label:hover{background:#fff0f5}
-.ck input{position:absolute;opacity:0;width:1px;height:1px}
-.ck .box{flex:none;width:30px;height:30px;border-radius:9px;border:2.5px solid var(--rose);display:grid;place-items:center;transition:background .25s,transform .25s}
-.ck .box svg{width:16px;fill:#fff;transform:scale(0);transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
-.ck input:checked+.box{background:var(--rose);transform:rotate(-6deg)}
-.ck input:checked+.box svg{transform:scale(1)}
-.ck input:focus-visible+.box{outline:3px solid #ffb0c8;outline-offset:2px}
-.ck input:checked~.t{color:var(--rose)}
-.contract .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.contract .by{font:400 30px 'Great Vibes',cursive;color:var(--rose)}
+.ans{display:grid;gap:12px;justify-items:center}
+.ans button{justify-content:center;width:min(100%,340px)}
+#sayYes{font-size:21px;min-height:60px;animation:pulseY 1.6s ease-in-out infinite}#sayYes svg{width:22px;height:22px}
+@keyframes pulseY{50%{transform:scale(1.04)}}
+#sayWait{background:#ffe8f0}
+.soft{text-align:center;font-size:15px!important;opacity:.8;margin:16px 0 0!important}
+#ansText{max-width:440px;margin-left:auto;margin-right:auto}
+#undo{background:none;box-shadow:none;color:var(--ink);font-size:14px;font-weight:600;text-decoration:underline;margin-top:6px;opacity:.75}
 .nlab{display:block;margin:4px 0 18px;font-size:16px;color:var(--rose)}
 .nlab textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px 14px;border:2px solid #ffd0e0;border-radius:12px;font:400 22px 'Caveat',cursive;color:#7a1e44;background:#fff8fb;resize:vertical;outline:none}
 .nlab textarea:focus{border-color:#f48fb1}
 .sent{min-height:22px;margin:0 0 14px!important;font-size:15px!important;color:#9c1a4a;opacity:.85}
 #signed .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.err{min-height:24px;margin:10px 0 0!important;font-size:15px!important;color:#c2185b;text-align:center}
-.shake{animation:shake .45s}
-@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .stamp{position:absolute;right:6%;bottom:12%;width:130px;height:130px;border-radius:50%;border:3px dashed var(--rose);display:grid;place-items:center;text-align:center;font:400 30px/1 'Great Vibes',cursive;color:var(--rose);background:rgba(255,240,245,.85);opacity:0;pointer-events:none;transform:scale(2.4) rotate(-30deg)}
 .contract.sealed .stamp{animation:stamp .7s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes stamp{to{opacity:1;transform:scale(1) rotate(-12deg)}}
-.contract.sealed #sign{visibility:hidden}
+.contract.sealed .ans,.contract.sealed .soft{display:none}.contract.sealed{padding-bottom:160px}#ask .stamp{right:0;left:0;margin:auto;bottom:18px}
 #signed{opacity:0;transition:opacity 1.2s .5s}#signed.on{opacity:1}#signed:not(.on){visibility:hidden}
 #signed .script{font-size:clamp(34px,5vw,48px);color:var(--rose);margin:0 0 12px;font-weight:400}
 @media (max-width:760px) and (max-aspect-ratio:10/9){
@@ -379,22 +372,26 @@ body.cut .page{transition:none}
  <button id="toPromise" type="button"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>One last thing&hellip;</button>
 </div></div>
 
-<!-- PAGE 11: the forever agreement -->
+<!-- PAGE 11: the question -->
 <div class="layer page scroll" id="promisePage"><div class="gw">
- <form class="contract" id="contract" novalidate>
-  <h2 class="script">The Forever Agreement</h2>
-  <p class="sub">Between <span class="nm"></span> and the one who loves her most. Please read carefully and tick every box.</p>
-  <ul class="ck" id="ck"></ul>
-  <label class="nlab">A little note for him (optional)<textarea id="pnote" rows="3" maxlength="600" placeholder="Write anything you want him to read…"></textarea></label>
-  <div class="row"><span class="by">Signed with love</span><button id="sign" type="submit"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>I promise</button></div>
-  <p class="err" id="ckErr" aria-live="polite"></p>
-  <div class="stamp">Sealed<br>forever</div>
- </form>
+ <div class="contract" id="ask">
+  <h2 class="script">Will you say yes?</h2>
+  <p class="sub">3 saal, ek hi sawaal. Aaj tumhare birthday par phir se pyaar se pooch raha hoon&hellip; meri waiting list khatam karogi?</p>
+  <label class="nlab">Kuch kehna hai? (optional)<textarea id="pnote" rows="2" maxlength="600" placeholder="Jo dil mein hai, likh do…"></textarea></label>
+  <div class="ans">
+   <button id="sayYes" type="button"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>Haan</button>
+   <button id="sayWait" class="ghost" type="button">Thoda aur wait karo 🙈</button>
+  </div>
+  <p class="soft">Jo bhi jawab ho, cake toh milega hi. 🎂</p>
+  <div class="stamp" id="stamp"></div>
+ </div>
  <div id="signed">
-  <p class="script">No take-backs, Malkin. I love you.</p>
-  <p class="sent" id="sentMsg" aria-live="polite"></p>
+  <p class="script" id="ansHead" aria-live="polite"></p>
+  <p id="ansText"></p>
+  <p class="sent" id="sentMsg"></p>
   <div class="acts"><button id="toCake" type="button"><svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>Your last surprise</button>
-  <button id="sendHim" class="ghost" type="button">Send him my answer</button></div>
+  <button id="sendHim" class="ghost" type="button">Send on WhatsApp</button></div>
+  <button id="undo" type="button">Change my answer</button>
  </div>
 </div></div>
 
@@ -767,43 +764,26 @@ $('env').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preve
 $('toLetter').addEventListener('click',()=>wipe(()=>showPage('letterPage')));
 $('toPromise').addEventListener('click',()=>{wipe(()=>showPage('promisePage'))});
 
-/* the forever agreement */
-const PROMISES=[
- "I'll never leave you, not even when you tell your worst jokes.",
- "I'll keep stealing your hoodies, and you'll keep letting me.",
- "I'll hold your hand on the easy days, and hold it tighter on the hard ones.",
- "I'll let you love me a little more every single day.",
- "I'm yours. Today, tomorrow and always."];
-const HEART='<svg viewBox="0 0 32 30"><path d="M16 29 3.4 16.6A8 8 0 0 1 16 5.4 8 8 0 0 1 28.6 16.6Z"/></svg>';
-$('ck').innerHTML=PROMISES.map((_,i)=>`<li><label><input type="checkbox" id="pr${i}"><span class="box">${HEART}</span><span class="t"></span></label></li>`).join('');
-[...$('ck').querySelectorAll('.t')].forEach((t,i)=>t.textContent=PROMISES[i]);
-const boxes=[...$('ck').querySelectorAll('input')];
-boxes.forEach(b=>b.addEventListener('change',()=>{$('ckErr').textContent='';if(b.checked){const r=b.nextElementSibling.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,22,6)}}));
-$('contract').addEventListener('submit',e=>{e.preventDefault();const f=$('contract');if(f.classList.contains('sealed'))return;
- const left=boxes.filter(b=>!b.checked).length;
- if(left){$('ckErr').textContent=left===1?'Just one more box, my love.':`Every box, my love. ${left} still to go.`;f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
- f.classList.add('sealed');boxes.forEach(b=>b.disabled=true);$('pnote').disabled=true;$('ckErr').textContent='';$('signed').classList.add('on');saveAnswer();
- timers.push(setTimeout(openWA,2600));
- timers.push(setTimeout(()=>$('signed').scrollIntoView({behavior:'smooth',block:'end'}),1100));
- for(let k=0;k<3;k++)timers.push(setTimeout(()=>burst(W*(.2+Math.random()*.6),H*(.3+Math.random()*.4),Math.min(W,H)*.14,50),400+k*350))});
-
-/* her answer: saved for him, plus a share button she can use herself */
+/* the question: two answers, both lead to the cake; WhatsApp opens with her reply typed, she taps Send */
 const HIS_WHATSAPP='919332353118'; // his WhatsApp number with country code, digits only
-function waLink(){return 'https://wa.me/'+HIS_WHATSAPP+'?text='+encodeURIComponent(answerText())}
-let answer=null;
-function answerText(){return `I signed The Forever Agreement 💗\n\n${PROMISES.map(p=>'✅ '+p).join('\n')}`+
- (answer.note?`\n\nMy note for you:\n${answer.note}`:'')+`\n\n— ${answer.name}, ${new Date(answer.signedAt).toLocaleString()}`}
-async function saveAnswer(){
- answer={name:(location.hash.slice(1)?decodeURIComponent(location.hash.slice(1)):'Her'),promises:PROMISES.slice(),allTicked:true,note:$('pnote').value.trim().slice(0,600),signedAt:new Date().toISOString()};
- const msg=$('sentMsg');msg.textContent='Sending your answer to him…';
- const timeout=new Promise(r=>setTimeout(()=>r('timeout'),10000));
- const work=(async()=>{const c=window.claude;if(!c||!c.use)return 'none';
-  const db=await c.use('db'),user=await c.use('user');if(!db||!user)return 'none';
-  const id=await user.id();if(!id)return 'none';
-  await db.doc('answers/'+id).set(answer);return 'ok'})().catch(()=>'fail');
- const r=await Promise.race([work,timeout]);
- msg.textContent=r==='ok'?'Saved for him. In WhatsApp, just tap Send. If it didn\'t open, tap the button below. 💌':'In WhatsApp, just tap Send. If it didn\'t open, tap the button below. 💌'}
-function openWA(){if(!answer)return;window.open(waLink(),'_blank','noopener')}
+const ANSWERS={
+ yes:{stamp:'You said<br>yes!',head:'3 saal ka wait… worth it.',text:'Waiting list officially khatam. You just made this the best birthday ever, for me too. ❤️',wa:'Haan! ❤️\nWaiting list khatam. My answer is YES.'},
+ wait:{stamp:'Still<br>no. 1',head:'Koi baat nahi, Malkin.',text:'Aaram se, jitna time chahiye utna lo. Aaj bas apna birthday enjoy karo. 🙈',wa:'Thoda aur wait karo 🙈'}};
+let answer=null,waT=0;
+function answerText(){return ANSWERS[answer.k].wa+(answer.note?`\n\n${answer.note}`:'')+(location.hash.slice(1)?`\n\n— ${nm}`:'')}
+function openWA(){if(answer)window.open('https://wa.me/'+HIS_WHATSAPP+'?text='+encodeURIComponent(answerText()),'_blank','noopener')}
+function say(k){if(answer)return;const a=ANSWERS[k];answer={k,note:$('pnote').value.trim().slice(0,600)};
+ $('stamp').innerHTML=a.stamp;$('ansHead').textContent=a.head;$('ansText').textContent=a.text;
+ $('sentMsg').textContent='WhatsApp will open with your answer. Just tap Send. If it doesn\'t open, use the button below.';
+ $('ask').classList.add('sealed');$('pnote').disabled=true;$('signed').classList.add('on');
+ timers.push(setTimeout(()=>$('signed').scrollIntoView({behavior:'smooth',block:'end'}),900));
+ timers.push(waT=setTimeout(openWA,2600));
+ const n=k==='yes'?8:2;for(let i=0;i<n;i++)timers.push(setTimeout(()=>{burst(W*(.15+Math.random()*.7),H*(.25+Math.random()*.45),Math.min(W,H)*.14,45);
+  if(k==='yes')explode(W*(.15+Math.random()*.7),H*(.15+Math.random()*.5),FWC[i%FWC.length])},300+i*380))}
+function unsay(){clearTimeout(waT);answer=null;$('ask').classList.remove('sealed');$('pnote').disabled=false;$('signed').classList.remove('on');$('promisePage').scrollTo({top:0,behavior:'smooth'})}
+$('sayYes').addEventListener('click',()=>say('yes'));
+$('sayWait').addEventListener('click',()=>say('wait'));
+$('undo').addEventListener('click',unsay);
 $('sendHim').addEventListener('click',openWA);
 
 /* background music: music/song.mp3, starts with "Open your gift" (a tap, so phones allow it) */
@@ -852,7 +832,7 @@ function replay(){$('mus').classList.remove('tuck');P=[];F=[];PT=[];RS=[];hit=fa
  lines.forEach(l=>l.classList.remove('on'));$('story').classList.remove('out');$('door').classList.remove('open');$('doorPage').classList.remove('through');
  $('flash').classList.remove('on');$('lb').classList.remove('on');$('after').classList.remove('on');
  document.querySelector('.pz')?.remove();$('scImg').style.opacity=1;$('card').classList.remove('pzing');$('env').classList.remove('open');
- $('contract').reset();$('contract').classList.remove('sealed','shake');boxes.forEach(b=>b.disabled=false);$('pnote').disabled=false;$('sentMsg').textContent='';answer=null;$('signed').classList.remove('on');$('ckErr').textContent='';
+ unsay();$('pnote').value='';
  blown=false;fwOn=false;FW=[];SK=[];$('cake').classList.remove('out');$('finalePage').classList.remove('blown');
  for(const id of['final','giftText',...pages])$(id).classList.remove('on','leave');go('tunnel');tune()}
 $('open').addEventListener('click',()=>{$('gate').classList.add('hide');go('tunnel');musStart();wake();

@@ -1,6 +1,6 @@
 # Happy Birthday, Pagal Aurat 💗
 
-A little animated birthday gift: hearts that grow into the screen, a cupid and a heart, a tree of hearts, a gift full of roses, a gallery, a door, a scratch-card puzzle, a letter, the Forever Agreement, and a cake to blow out.
+A little animated birthday gift: hearts that grow into the screen, a cupid and a heart, a tree of hearts, a gift full of roses, a gallery, a door, a scratch-card puzzle, a letter, a "Will you say yes?" question, and a cake to blow out.
 
 ## Add your files
 
