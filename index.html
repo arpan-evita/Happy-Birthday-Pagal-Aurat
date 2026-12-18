@@ -700,13 +700,14 @@ const PHOTOS=[
  {src:'photos/1.jpg',cap:'Pure sunshine'},
  {src:'photos/2.jpg',cap:'That look gets me'},
  {src:'photos/3.jpg',cap:'My favourite face'},
- {src:'photos/4.jpg',cap:'The prettiest flower'}],SCRATCH='photos/scratch.jpg';
+ {src:'photos/4.jpg',cap:'The prettiest flower'},
+ {src:'photos/6.jpg',cap:'Cutest Malkin ever'}],SCRATCH='photos/scratch.jpg';
 const pages=['next','gallery','doorPage','scratchPage','letterPage','notePage','promisePage','finalePage'];
 function showPage(id){for(const p of pages)$(p).classList.toggle('on',p===id);$(id).scrollTop=0;$('mus').classList.remove('tuck')}
 /* tuck the music button away while she scrolls, so it never covers the words */
 for(const p of document.querySelectorAll('.page.scroll'))p.addEventListener('scroll',()=>$('mus').classList.toggle('tuck',p.classList.contains('on')&&p.scrollTop>24),{passive:true});
 function fillPh(ph,src,label){const im=ph.querySelector('img');ph.dataset.label=label;ph.classList.add('empty');im.onload=()=>ph.classList.remove('empty');im.onerror=()=>ph.classList.add('empty');im.src=src}
-const rots=[-2,-4,3,2.5,-3,3];
+const rots=[-4,3,2.5,-3,-2,4];
 $('pols').innerHTML=PHOTOS.map((p,i)=>`<figure class="pol" tabindex="0" style="--r:${rots[i]}deg;--d:${(.2+i*.18).toFixed(2)}s"><div class="ph"><img alt=""></div><figcaption></figcaption></figure>`).join('');
 [...$('pols').children].forEach((f,i)=>{const ph=f.querySelector('.ph');f.querySelector('figcaption').textContent=PHOTOS[i].cap;fillPh(ph,PHOTOS[i].src,'Photo '+(i+1));
  const open=()=>{if(ph.classList.contains('empty'))return;$('lbImg').src=PHOTOS[i].src;$('lbCap').textContent=PHOTOS[i].cap;$('lb').classList.add('on')};
